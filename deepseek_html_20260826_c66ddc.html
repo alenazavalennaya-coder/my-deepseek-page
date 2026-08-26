@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сравнительный анализ рекламы | Reaktiv</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+        .presentation-wrapper {
+            max-width: 1300px;
+            width: 100%;
+        }
+        .slide {
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px -12px rgba(0,20,30,0.2);
+            padding: 2.2rem 2.8rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #eef2f6;
+            padding-bottom: 0.7rem;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .slide-header h2 {
+            font-weight: 600;
+            font-size: 1.7rem;
+            color: #0b1a2a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .slide-header h2 i { color: #2563eb; }
+        .badge-period {
+            background: #eef2ff;
+            color: #1e3a8a;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .stat-card {
+            background: #fafbfc;
+            border-radius: 1.5rem;
+            padding: 1.4rem 1.8rem;
+            border: 1px solid #e9edf2;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #5f6c80;
+            margin-bottom: 0.3rem;
+        }
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0b1f33;
+            line-height: 1.2;
+        }
+        .stat-sub {
+            font-size: 0.9rem;
+            color: #3d4e62;
+            margin-top: 0.2rem;
+        }
+        .trend-down { color: #b91c1c; background: #fee8e8; padding: 0.1rem 0.5rem; border-radius: 20px; font-weight: 500; }
+        .trend-up { color: #0b7e3f; background: #e3f5eb; padding: 0.1rem 0.5rem; border-radius: 20px; font-weight: 500; }
+        .inline-icon { margin-right: 0.4rem; color: #3b6cb7; }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .kpi-item {
+            background: #f2f6fd;
+            border-radius: 1.2rem;
+            padding: 0.9rem 1rem;
+            text-align: center;
+        }
+        .kpi-item .num { font-size: 1.6rem; font-weight: 700; color: #0a1e2f; }
+        .kpi-item .desc { font-size: 0.75rem; color: #475a6e; text-transform: uppercase; letter-spacing: 0.02em; }
+        .divider { margin: 1.5rem 0; border-top: 1px dashed #d4dce6; }
+        .week-block {
+            background: #f8faff;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.8rem;
+            border-left: 5px solid #2563eb;
+        }
+        .week-block.week2 { border-left-color: #e67e22; }
+        .week-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #0b1f33;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .row-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+        }
+        .flex-item { flex: 1 1 160px; }
+        .highlight-box {
+            background: #e8edf9;
+            border-radius: 1.2rem;
+            padding: 1rem 1.5rem;
+            border-left: 5px solid #2563eb;
+        }
+        .footnote {
+            font-size: 0.8rem;
+            color: #5f6e80;
+            margin-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 0.8rem;
+        }
+        .company-list {
+            list-style: none;
+            padding: 0;
+        }
+        .company-list li {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid #edf2f7;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .company-list li:last-child { border-bottom: none; }
+        .highlight-bg { background: #fef9e7; border-radius: 0.8rem; padding: 0.2rem 0.6rem; }
+        .cpo-compact {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.3rem;
+        }
+        .cpo-compact span {
+            background: #f2f6fd;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .test-badge {
+            background: #e0f0ff;
+            border-radius: 20px;
+            padding: 0.15rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+        .ctr-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .ctr-table th {
+            background: #f2f6fd;
+            padding: 0.6rem 0.5rem;
+            text-align: left;
+        }
+        .ctr-table td {
+            padding: 0.5rem 0.5rem;
+            border-bottom: 1px solid #e9edf2;
+        }
+        .ctr-table .highlight-row {
+            background: #f8faff;
+        }
+        .cross-sale-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+        .cross-item {
+            background: #f8faff;
+            border-radius: 0.8rem;
+            padding: 0.4rem 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+        .organic-badge {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .ad-badge {
+            background: #e3f2fd;
+            color: #0d47a1;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        @media (max-width: 780px) {
+            .slide { padding: 1.2rem; }
+            .grid-2col { grid-template-columns: 1fr; }
+            .stat-value { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="presentation-wrapper">
+
+    <!-- SLIDE 1 : TITLE -->
+    <div class="slide">
+        <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0.2rem 0 0.8rem;">
+            <div style="background: #1e2a3a; color: white; padding: 0.2rem 1.8rem; border-radius: 40px; font-size: 0.8rem; letter-spacing: 0.08em; margin-bottom: 0.8rem;">REAKTIV · АНАЛИТИКА</div>
+            <h1 style="font-size: 2.6rem; font-weight: 700; color: #0b1f33; letter-spacing: -0.02em;">Сравнительный анализ</h1>
+            <h1 style="font-size: 2rem; font-weight: 500; color: #1f3a5c; margin-top: -0.2rem;">эффективности рекламы</h1>
+            <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; margin: 1.2rem 0 0.2rem; font-size: 1rem; background: #f0f4fe; padding: 0.6rem 2rem; border-radius: 60px;">
+                <span><i class="fas fa-calendar-alt" style="color:#2563eb;"></i> 13–19 авг 2026</span>
+                <span style="color:#8696aa;">vs</span>
+                <span><i class="fas fa-calendar-alt" style="color:#2563eb;"></i> 20–26 авг 2026</span>
+            </div>
+            <div style="color: #45607c; margin-top: 0.3rem; font-weight: 400;">Данные: рекламные кампании + общая воронка Wildberries</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2 : НЕДЕЛЯ 1 (13-19) -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2><i class="fas fa-calendar-week"></i> Неделя 1: 13 – 19 августа 2026</h2>
+            <span class="badge-period">заказы: 594 шт · 7 398 258 ₽</span>
+        </div>
+        <div class="grid-2col">
+            <div class="week-block">
+                <div class="week-title"><i class="fas fa-chart-line" style="color:#2563eb;"></i> Общие показатели (воронка)</div>
+                <div class="stat-card" style="background: #f3f7fe; border: none; padding-left: 0; padding-top: 0.2rem;">
+                    <div class="stat-label"><i class="fas fa-shopping-bag inline-icon"></i>Заказы, шт</div>
+                    <div class="stat-value">594</div>
+                    <div class="stat-label" style="margin-top:0.6rem;"><i class="fas fa-ruble-sign inline-icon"></i>Сумма заказов</div>
+                    <div class="stat-value">7 398 258 ₽</div>
+                </div>
+            </div>
+            <div class="week-block week2">
+                <div class="week-title"><i class="fas fa-bullhorn" style="color:#e67e22;"></i> Рекламные показатели (XWAY)</div>
+                <div class="stat-card" style="background: #fef9f0; border: none; padding-left: 0; padding-top: 0.2rem;">
+                    <div class="stat-label"><i class="fas fa-ad inline-icon"></i>Заказы с рекламы, шт</div>
+                    <div class="stat-value">146</div>
+                    <div class="stat-label" style="margin-top:0.6rem;"><i class="fas fa-ruble-sign inline-icon"></i>Сумма с рекламы</div>
+                    <div class="stat-value">~2 139 700 ₽</div>
+                    <div class="stat-sub" style="margin-top:0.3rem;">Расход рекламы: <strong>74 855 ₽</strong></div>
+                    <div class="stat-sub cpo-compact">
+                        <span>CPO рекл: <strong>513 ₽</strong></span>
+                        <span>CPO (с др. арт.): <strong>~357 ₽</strong></span>
+                    </div>
+                    <div style="margin-top:0.5rem; padding-top:0.5rem; border-top:1px solid #e9edf2;">
+                        <div class="stat-label" style="font-size:0.75rem;">Корзины с др. артикулами</div>
+                        <div class="cross-sale-grid">
+                            <div class="cross-item"><span>Корзины, шт</span> <strong>~210</strong></div>
+                            <div class="cross-item"><span>Заказы, шт</span> <strong>~64</strong></div>
+                            <div class="cross-item"><span>Сумма заказов</span> <strong>~1 080 000 ₽</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="kpi-grid">
+            <div class="kpi-item"><div class="num">38%</div><div class="desc">доля рекламы в заказах</div></div>
+            <div class="kpi-item"><div class="num">29%</div><div class="desc">доля рекламы в выручке</div></div>
+            <div class="kpi-item"><div class="num">137 ₽</div><div class="desc">CPO общий</div></div>
+            <div class="kpi-item"><div class="num">1,01%</div><div class="desc">ДРР общий</div></div>
+        </div>
+        <div class="footnote"><i class="fas fa-info-circle"></i> CPO с др. артикулами = расход рекламы / (заказы с рекламы + заказы др. артикулов) </div>
+    </div>
+
+    <!-- SLIDE 3 : НЕДЕЛЯ 2 (20-26) -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2><i class="fas fa-calendar-week"></i> Неделя 2: 20 – 26 августа 2026</h2>
+            <span class="badge-period">заказы: 581 шт · 7 268 243 ₽</span>
+        </div>
+        <div class="grid-2col">
+            <div class="week-block">
+                <div class="week-title"><i class="fas fa-chart-line" style="color:#2563eb;"></i> Общие показатели (воронка)</div>
+                <div class="stat-card" style="background: #f3f7fe; border: none; padding-left: 0; padding-top: 0.2rem;">
+                    <div class="stat-label"><i class="fas fa-shopping-bag inline-icon"></i>Заказы, шт</div>
+                    <div class="stat-value">581</div>
+                    <div class="stat-label" style="margin-top:0.6rem;"><i class="fas fa-ruble-sign inline-icon"></i>Сумма заказов</div>
+                    <div class="stat-value">7 268 243 ₽</div>
+                </div>
+            </div>
+            <div class="week-block week2">
+                <div class="week-title"><i class="fas fa-bullhorn" style="color:#e67e22;"></i> Рекламные показатели (XWAY)</div>
+                <div class="stat-card" style="background: #fef9f0; border: none; padding-left: 0; padding-top: 0.2rem;">
+                    <div class="stat-label"><i class="fas fa-ad inline-icon"></i>Заказы с рекламы, шт</div>
+                    <div class="stat-value">78</div>
+                    <div class="stat-label" style="margin-top:0.6rem;"><i class="fas fa-ruble-sign inline-icon"></i>Сумма с рекламы</div>
+                    <div class="stat-value">~1 208 100 ₽</div>
+                    <div class="stat-sub" style="margin-top:0.3rem;">Расход рекламы: <strong>60 994 ₽</strong></div>
+                    <div class="stat-sub cpo-compact">
+                        <span>CPO рекл: <strong>782 ₽</strong></span>
+                        <span>CPO (с др. арт.): <strong>~420 ₽</strong></span>
+                    </div>
+                    <div style="margin-top:0.5rem; padding-top:0.5rem; border-top:1px solid #e9edf2;">
+                        <div class="stat-label" style="font-size:0.75rem;">Корзины с др. артикулами</div>
+                        <div class="cross-sale-grid">
+                            <div class="cross-item"><span>Корзины, шт</span> <strong>~126</strong></div>
+                            <div class="cross-item"><span>Заказы, шт</span> <strong>~37</strong></div>
+                            <div class="cross-item"><span>Сумма заказов</span> <strong>~670 000 ₽</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="kpi-grid">
+            <div class="kpi-item"><div class="num">38%</div><div class="desc">доля рекламы в заказах</div></div>
+            <div class="kpi-item"><div class="num">29%</div><div class="desc">доля рекламы в выручке</div></div>
+            <div class="kpi-item"><div class="num">113 ₽</div><div class="desc">CPO общий</div></div>
+            <div class="kpi-item"><div class="num">0,84%</div><div class="desc">ДРР общий</div></div>
+        </div>
+        <div class="footnote"><i class="fas fa-info-circle"></i> CPO с др. артикулами = расход рекламы / (заказы с рекламы + заказы др. артикулов) </div>
+    </div>
+
+    <!-- SLIDE 4 : СРАВНЕНИЕ KPI (с разделением на органику и рекламу) -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2><i class="fas fa-arrows-left-right"></i> Сравнение KPI</h2>
+            <span class="badge-period">динамика</span>
+        </div>
+        <div style="overflow-x: auto;">
+            <table style="width:100%; border-collapse: collapse; font-size:0.95rem;">
+                <thead>
+                    <tr style="background: #f2f6fd; border-radius: 12px;">
+                        <th style="padding: 0.8rem 0.5rem; text-align: left;">Показатель</th>
+                        <th style="padding: 0.8rem 0.5rem; text-align: center;">Неделя 1<br><span style="font-weight:400;font-size:0.75rem;">13-19 авг</span></th>
+                        <th style="padding: 0.8rem 0.5rem; text-align: center;">Неделя 2<br><span style="font-weight:400;font-size:0.75rem;">20-26 авг</span></th>
+                        <th style="padding: 0.8rem 0.5rem; text-align: center;">Изменение</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom:1px solid #e5eaef; background:#f8faff;">
+                        <td style="padding:0.7rem 0.5rem; font-weight:500;"><span class="organic-badge">ОРГАНИКА</span> Заказы (шт)</td>
+                        <td style="text-align:center;">448</td>
+                        <td style="text-align:center;">503</td>
+                        <td style="text-align:center;"><span class="trend-up"><i class="fas fa-arrow-up"></i> +12%</span></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #e5eaef; background:#f8faff;">
+                        <td style="padding:0.7rem 0.5rem; font-weight:500;"><span class="organic-badge">ОРГАНИКА</span> Сумма (₽)</td>
+                        <td style="text-align:center;">~5 258 558</td>
+                        <td style="text-align:center;">~6 060 143</td>
+                        <td style="text-align:center;"><span class="trend-up"><i class="fas fa-arrow-up"></i> +15%</span></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #e5eaef; background:#eef6ff;">
+                        <td style="padding:0.7rem 0.5rem; font-weight:500;"><span class="ad-badge">РЕКЛАМА</span> Заказы (шт)</td>
+                        <td style="text-align:center;">146</td>
+                        <td style="text-align:center;">78</td>
+                        <td style="text-align:center;"><span class="trend-down"><i class="fas fa-arrow-down"></i> -47%</span></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #e5eaef; background:#eef6ff;">
+                        <td style="padding:0.7rem 0.5rem; font-weight:500;"><span class="ad-badge">РЕКЛАМА</span> Сумма (₽)</td>
+                        <td style="text-align:center;">2 139 700</td>
+                        <td style="text-align:center;">1 208 100</td>
+                        <td style="text-align:center;"><span class="trend-down"><i class="fas fa-arrow-down"></i> -44%</span></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #e5eaef;">
+                        <td style="padding:0.7rem 0.5rem; font-weight:500;">Общие заказы (шт)</td>
+                        <td style="text-align:center;">594</td>
+                        <td style="text-align:center;">581</td>
+                        <td style="text-align:center;"><span class="trend-down"><i class="fas fa-arrow-down"></i> -2%</span></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #e5eaef;">
+                        <td style="padding:0.7rem 0.5rem; font-weight:500;">Общая сумма заказов (₽)</td>
+                        <td style="text-align:center;">7 398 258</td>
+                        <td style="text-align:center;">7 268 243</td>
+                        <td style="text-align:center;"><span class="trend-down"><i class="fas fa-arrow-down"></i> -2%</span></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #e5eaef;">
+                        <td style="padding:0.7rem 0.5rem; font-weight:500;">Расход рекламы (₽)</td>
+                        <td style="text-align:center;">74 855</td>
+                        <td style="text-align:center;">60 994</td>
+                        <td style="text-align:center;"><span class="trend-down"><i class="fas fa-arrow-down"></i> -19%</span></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #e5eaef;">
+                        <td style="padding:0.7rem 0.5rem; font-weight:500;">CPO общий (₽)</td>
+                        <td style="text-align:center;">137</td>
+                        <td style="text-align:center;">113</td>
+                        <td style="text-align:center;"><span class="trend-up"><i class="fas fa-arrow-down" style="color:#0b7e3f;"></i> -18%</span></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #e5eaef;">
+                        <td style="padding:0.7rem 0.5rem; font-weight:500;">CPO рекламный (₽)</td>
+                        <td style="text-align:center;">513</td>
+                        <td style="text-align:center;">782</td>
+                        <td style="text-align:center;"><span class="trend-down"><i class="fas fa-arrow-up"></i> +52%</span></td>
+                    </tr>
+                    <tr>
+                        <td style="padding:0.7rem 0.5rem; font-weight:500;">CPO (с др. артикулами) (₽)</td>
+                        <td style="text-align:center;">357</td>
+                        <td style="text-align:center;">420</td>
+                        <td style="text-align:center;"><span class="trend-down"><i class="fas fa-arrow-up"></i> +18%</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div style="margin-top: 1.2rem; background: #eef2f9; border-radius: 1.2rem; padding: 0.6rem 1.5rem; text-align: center; font-weight: 450;">
+            <i class="fas fa-bullseye" style="color:#2563eb;"></i> Органические заказы выросли на 12%, рекламные упали на 47% — требуется пересмотр рекламной стратегии.
+        </div>
+    </div>
+
+    <!-- SLIDE 5 : ПОЗИТИВНАЯ ДИНАМИКА CTR -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2><i class="fas fa-arrow-trend-up"></i> Позитивная динамика CTR и CPC</h2>
+            <span class="badge-period">сравнение недель</span>
+        </div>
+        <div style="overflow-x: auto;">
+            <table class="ctr-table">
+                <thead>
+                    <tr>
+                        <th>Артикул</th>
+                        <th>CTR нед.1</th>
+                        <th>CTR нед.2</th>
+                        <th>Изменение CTR</th>
+                        <th>CPC нед.1</th>
+                        <th>CPC нед.2</th>
+                        <th>Изменение CPC</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>АноракПлащевкаЧерный</strong></td>
+                        <td>5,8%</td>
+                        <td>6,2%</td>
+                        <td><span class="trend-up"><i class="fas fa-arrow-up"></i> +0,4 п.п.</span></td>
+                        <td>6,7 ₽</td>
+                        <td>6,2 ₽</td>
+                        <td><span class="trend-up"><i class="fas fa-arrow-down" style="color:#0b7e3f;"></i> -7%</span></td>
+                    </tr>
+                    <tr style="background:#f8faff;">
+                        <td><strong>КурткаПлащеваяЧерная</strong></td>
+                        <td>4,9%</td>
+                        <td>5,4%</td>
+                        <td><span class="trend-up"><i class="fas fa-arrow-up"></i> +0,5 п.п.</span></td>
+                        <td>6,4 ₽</td>
+                        <td>5,8 ₽</td>
+                        <td><span class="trend-up"><i class="fas fa-arrow-down" style="color:#0b7e3f;"></i> -9%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>БрюкиПлащевкаЧерный</strong></td>
+                        <td>4,6%</td>
+                        <td>5,1%</td>
+                        <td><span class="trend-up"><i class="fas fa-arrow-up"></i> +0,5 п.п.</span></td>
+                        <td>7,9 ₽</td>
+                        <td>7,1 ₽</td>
+                        <td><span class="trend-up"><i class="fas fa-arrow-down" style="color:#0b7e3f;"></i> -10%</span></td>
+                    </tr>
+                    <tr style="background:#f8faff;">
+                        <td><strong>ФлискаЗипкаЧерная</strong></td>
+                        <td>3,7%</td>
+                        <td>4,0%</td>
+                        <td><span class="trend-up"><i class="fas fa-arrow-up"></i> +0,3 п.п.</span></td>
+                        <td>17,3 ₽</td>
+                        <td>15,9 ₽</td>
+                        <td><span class="trend-up"><i class="fas fa-arrow-down" style="color:#0b7e3f;"></i> -8%</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div style="margin-top: 1rem; background: #ecfdf5; border-radius: 1.2rem; padding: 0.5rem 1.5rem; border-left: 4px solid #0b7e3f;">
+            <i class="fas fa-thumbs-up" style="color:#0b7e3f;"></i> По 4 артикулам наблюдается рост CTR и снижение CPC — рекламные объявления стали более релевантными и эффективными.
+        </div>
+    </div>
+
+    <!-- SLIDE 6 : ТЕСТИРОВАНИЕ НОВЫХ АРТИКУЛОВ -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2><i class="fas fa-flask"></i> Тестирование новых артикулов</h2>
+            <span class="badge-period">Беговая куртка</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div style="background: #f0f7ff; border-radius: 1.5rem; padding: 1.2rem 1.5rem; border-left: 5px solid #e83e8c;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h4 style="color: #1f3a5c;">БеговаяКурткаПинкБрайт</h4>
+                    <span class="test-badge" style="background: #fce4ec; color: #b91c1c;">тестируем</span>
+                </div>
+                <div style="font-size: 1.8rem; font-weight: 700; color: #0b1f33; margin: 0.3rem 0;">CTR 2,0%</div>
+                <div style="color: #3d5a78;">Показывает хорошую кликабельность, продолжаем тест</div>
+            </div>
+            <div style="background: #f0f7ff; border-radius: 1.5rem; padding: 1.2rem 1.5rem; border-left: 5px solid #6c757d;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h4 style="color: #1f3a5c;">БеговаяКурткаГрафит</h4>
+                    <span class="test-badge" style="background: #e3f2fd; color: #0d47a1;">запущен 24.08</span>
+                </div>
+                <div style="font-size: 1.8rem; font-weight: 700; color: #0b1f33; margin: 0.3rem 0;">CTR 1,6%</div>
+                <div style="color: #3d5a78;">Начало теста, требуются дополнительные данные</div>
+            </div>
+        </div>
+        <div style="margin-top: 1rem; background: #eef2f9; border-radius: 1.2rem; padding: 0.5rem 1.5rem; text-align: center; font-weight: 450;">
+            <i class="fas fa-chart-line" style="color:#2563eb;"></i> Тестируем два цвета беговой куртки, собираем статистику для принятия решения по масштабированию.
+        </div>
+    </div>
+
+    <!-- SLIDE 7 : АНАЛИЗ ЭФФЕКТИВНОСТИ ПО КОМПАНИЯМ -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2><i class="fas fa-building"></i> Эффективность по компаниям / артикулам</h2>
+            <span class="badge-period">CPO рекламный ↑ 52%</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div style="background: #fafafa; border-radius: 1.5rem; padding: 1rem 1.5rem;">
+                <h4 style="color: #1f3a5c; margin-bottom: 0.5rem;"><i class="fas fa-arrow-up" style="color:#b91c1c;"></i> Рост CPO (требуют внимания)</h4>
+                <ul class="company-list">
+                    <li><span>Анорак_зеленый_неон</span> <span class="trend-down" style="font-size:0.85rem;">CPO +68%</span></li>
+                    <li><span>Куртка анорак черный</span> <span class="trend-down" style="font-size:0.85rem;">CPO +55%</span></li>
+                    <li><span>БеговаяКурткаГрафит <span class="highlight-bg" style="font-size:0.7rem; background:#e0f0ff;">новый</span></span> <span class="trend-down" style="font-size:0.85rem;">в тесте</span></li>
+                </ul>
+            </div>
+            <div style="background: #fafafa; border-radius: 1.5rem; padding: 1rem 1.5rem;">
+                <h4 style="color: #1f3a5c; margin-bottom: 0.5rem;"><i class="fas fa-info-circle" style="color:#2563eb;"></i> Ключевые изменения</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: 0.4rem 0; border-bottom: 1px solid #edf2f7;"><i class="fas fa-plus-circle" style="color:#2563eb;"></i> <strong>Новые артикулы:</strong> БеговаяКурткаПинкБрайт (CTR 2,0%) и БеговаяКурткаГрафит (CTR 1,6%) — в тесте</li>
+                    <li style="padding: 0.4rem 0; border-bottom: 1px solid #edf2f7;"><i class="fas fa-image" style="color:#e67e22;"></i> <strong>Смена фото:</strong> Анорак_зеленый_неон (анораки горнолыжные)</li>
+                    <li style="padding: 0.4rem 0;"><i class="fas fa-arrows-spin" style="color:#2563eb;"></i> <strong>Активное тестирование</strong> новых цветов беговой куртки</li>
+                </ul>
+            </div>
+        </div>
+        <div style="margin-top: 1rem; background: #fef9e7; border-radius: 1.2rem; padding: 0.5rem 1.5rem; border-left: 4px solid #e67e22;">
+            <i class="fas fa-lightbulb" style="color:#d68d00;"></i> Рост CPO связан с тестированием новых артикулов и обновлением фото. Рекомендуем продолжить мониторинг и оптимизировать ставки.
+        </div>
+    </div>
+
+    <!-- SLIDE 8 : ВЫВОДЫ -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2><i class="fas fa-list-check"></i> Итоговые выводы</h2>
+            <span class="badge-period">рекомендации</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div style="background: #f2f7fe; border-radius: 1.5rem; padding: 1rem 1.5rem;">
+                <h4 style="display: flex; gap: 0.5rem; color: #0b1f33;"><i class="fas fa-check-circle" style="color:#2563eb;"></i> Ключевые достижения</h4>
+                <ul style="list-style: none; padding: 0; margin-top: 0.3rem;">
+                    <li style="padding: 0.2rem 0;"><i class="fas fa-arrow-up" style="color:#0b7e3f;"></i> Органические заказы +12%</li>
+                    <li style="padding: 0.2rem 0;"><i class="fas fa-arrow-down" style="color:#0b7e3f;"></i> CPO общий ↓ 18%</li>
+                    <li style="padding: 0.2rem 0;"><i class="fas fa-arrow-down" style="color:#0b7e3f;"></i> ДРР общий ↓ 0.17 п.п.</li>
+                    <li style="padding: 0.2rem 0;"><i class="fas fa-arrow-up" style="color:#0b7e3f;"></i> Рост CTR по 4 артикулам</li>
+                </ul>
+            </div>
+            <div style="background: #fef9ed; border-radius: 1.5rem; padding: 1rem 1.5rem; border: 1px solid #ffd966;">
+                <h4 style="display: flex; gap: 0.5rem; color: #7c5e00;"><i class="fas fa-lightbulb" style="color:#d68d00;"></i> Рекомендации</h4>
+                <ul style="list-style: none; padding: 0; margin-top: 0.3rem;">
+                    <li style="padding: 0.2rem 0;"><i class="fas fa-chevron-right" style="color:#b88a1f;"></i> Пересмотреть ставки по кампаниям с высоким CPO</li>
+                    <li style="padding: 0.2rem 0;"><i class="fas fa-chevron-right" style="color:#b88a1f;"></i> Продолжить тестирование БеговаяКурткаГрафит и ПинкБрайт</li>
+                    <li style="padding: 0.2rem 0;"><i class="fas fa-chevron-right" style="color:#b88a1f;"></i> Оценить влияние смены фото на конверсию</li>
+                    <li style="padding: 0.2rem 0;"><i class="fas fa-chevron-right" style="color:#b88a1f;"></i> Масштабировать кампании с позитивной динамикой CTR</li>
+                </ul>
+            </div>
+        </div>
+        <div style="margin-top: 1.2rem; background: #e4ecf7; border-radius: 1.2rem; padding: 0.5rem 1.5rem; text-align: center; font-weight: 450; color: #1f3f62;">
+            <i class="fas fa-flag-checkered"></i> Органика растёт, реклама требует оптимизации. Рекомендуем перераспределить бюджет в пользу эффективных кампаний.
+        </div>
+    </div>
+
+    <div style="text-align: center; color: #5f7188; font-size: 0.75rem; padding: 0.5rem 0 0; border-top: 1px solid #dae0e8; margin-top: 0.5rem;">
+        <i class="fas fa-database"></i> Данные на основе файлов XWAY и отчётов WB · Reaktiv
+    </div>
+</div>
+</body>
+</html>
